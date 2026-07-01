@@ -89,19 +89,26 @@
   --ring: 190 100% 50%;
   --primary-rgb: 0, 255, 255;
 
-  /* Gradient colors - Increasing contrast for visible depth */
-  --background-start: 224 60% 15%;
-  /* Lighter Space Blue (Start) */
-  --background-end: 0 0% 0%;
-  /* Pure Black (End) */
+  /* Gradient colors - Reversed: Deep space at top evolving to blue at bottom */
+  --background-start: 0 0% 0%;
+  /* Pure Black (Start) */
+  --background-end: 224 60% 15%;
+  /* Lighter Space Blue (End) */
+}
+
+html {
+  min-height: 100vh;
+  background-color: hsl(var(--background-end)); /* Failsafe to perfectly match the bottom of the gradient if overscrolling */
 }
 
 body {
   /* background-color: var(--color-background); */
   background: linear-gradient(to bottom, hsl(var(--background-start)), hsl(var(--background-end)));
   background-attachment: scroll;
-  /* Ensures gradient stretches over full content height */
+  background-repeat: no-repeat;
+  /* Ensures gradient stretches over full content height linearly without tiling or partitions */
   min-height: 100vh;
+  isolation: isolate; /* Ensures children with negative z-index render ABOVE the body background */
   color: var(--color-foreground);
   font-feature-settings: "rlig" 1, "calt" 1;
   /* Smooth Theme Transition */

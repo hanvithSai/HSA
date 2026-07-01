@@ -9,8 +9,8 @@ import { motion, AnimatePresence } from "framer-motion"
 export function Header() {
     const [isOpen, setIsOpen] = React.useState(false)
 
-    // Floating navbar styling
-    const navClasses = "fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] md:w-auto max-w-5xl rounded-full border border-white/10 bg-background/60 backdrop-blur-xl shadow-lg supports-[backdrop-filter]:bg-background/40"
+    // Floating navbar styling - forced highly opaque white in light mode to block the dark image underneath
+    const navClasses = "fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] md:w-auto max-w-5xl rounded-full border border-black/10 dark:border-white/10 bg-white/95 dark:bg-background/60 backdrop-blur-xl shadow-lg supports-[backdrop-filter]:bg-white/85 dark:supports-[backdrop-filter]:bg-background/40"
 
     return (
         <>
@@ -27,7 +27,7 @@ export function Header() {
                                 <Link
                                     key={item}
                                     href={`/#${item.toLowerCase()}`}
-                                    className="relative px-4 py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover:bg-secondary/50 rounded-full"
+                                    className="relative px-4 py-2 text-sm font-semibold text-slate-800 dark:text-slate-300 dark:font-medium hover:text-primary dark:hover:text-primary transition-colors hover:bg-black/5 dark:hover:bg-secondary/50 rounded-full"
                                 >
                                     {item}
                                 </Link>
