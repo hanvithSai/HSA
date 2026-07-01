@@ -40,7 +40,7 @@ export default function RootLayout({
         >
           <GridBackground />
           <Header />
-          <div className="flex-1">
+          <div className="relative z-10 flex-1">
             {children}
           </div>
           <Footer />

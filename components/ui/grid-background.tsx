@@ -1,35 +1,33 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { Meteors } from "./meteors"
 import { SparklesCore } from "./sparkles"
 import { useTheme } from "next-themes"
 
 export function GridBackground() {
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-    const { theme } = useTheme()
+    const glowRef = useRef<HTMLDivElement>(null)
+    const { theme, resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
         setMounted(true)
         const handleMouseMove = (event: MouseEvent) => {
-            setMousePosition({
-                x: event.clientX,
-                y: event.clientY,
-            })
+            if (glowRef.current) {
+                glowRef.current.style.setProperty('--mouse-x', `${event.clientX}px`)
+                glowRef.current.style.setProperty('--mouse-y', `${event.clientY}px`)
+            }
         }
 
         window.addEventListener("mousemove", handleMouseMove)
-        return () => {
-            window.removeEventListener("mousemove", handleMouseMove)
-        }
+        return () => window.removeEventListener("mousemove", handleMouseMove)
     }, [])
 
     if (!mounted) return null
 
     return (
-        <div className="fixed inset-0 -z-50 overflow-hidden transition-colors duration-500">
+        <div className="fixed inset-0 z-0 overflow-hidden transition-colors duration-500 pointer-events-none">
             {/* 
                 Grid Pattern 
             */}
@@ -38,12 +36,15 @@ export function GridBackground() {
             />
 
             {/* 
-                Mouse Follower Spotlight 
+                Mouse Follower Spotlight (Global) 
             */}
-            <motion.div
-                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+            <div
+                ref={glowRef}
+                className="pointer-events-none absolute inset-0 transition-colors duration-500"
                 style={{
-                    background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(var(--primary-rgb), 0.15), transparent 40%)`,
+                    background: resolvedTheme === 'light' 
+                        ? 'radial-gradient(circle 800px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 100, 255, 0.18), rgba(0, 100, 255, 0) 40%)'
+                        : 'radial-gradient(circle 640px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 40%)'
                 }}
             />
 

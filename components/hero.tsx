@@ -76,8 +76,8 @@ export function Hero() {
 
         const scene = new THREE.Scene()
         
-        // Shift up to ensure the panda faces sit beautifully above the typography
-        scene.position.y = 0.8
+        // Shift up slightly, but not too much to avoid clipping the ears
+        scene.position.y = 0.3
 
         const camera = new THREE.PerspectiveCamera(50, currentMount.clientWidth / currentMount.clientHeight, 0.1, 100)
         camera.position.z = 6.0 
@@ -160,22 +160,27 @@ export function Hero() {
             camera.updateProjectionMatrix()
             renderer.setSize(newWidth, newHeight)
             
-            const scale = Math.min(1, newWidth / 1200)
-            scene.scale.set(scale, scale, scale)
+            // Dynamically calculate the visible world bounds at the camera's Z depth
+            const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
+            const visibleWidth = visibleHeight * camera.aspect
             
-            if (newWidth < 768) {
-                panelLeft.position.x = -planeWidth * 0.7
-                panelRight.position.x = planeWidth * 0.7
-                panelLeft.scale.setScalar(0.7)
-                panelCenter.scale.setScalar(0.7)
-                panelRight.scale.setScalar(0.7)
-            } else {
-                panelLeft.position.x = -planeWidth
-                panelRight.position.x = planeWidth
-                panelLeft.scale.setScalar(1.0)
-                panelCenter.scale.setScalar(1.0)
-                panelRight.scale.setScalar(1.0)
-            }
+            // Calculate scale to cover a wide space, zooming out slightly to reveal full faces
+            const totalPlaneWidth = planeWidth * 3
+            const targetWidthPct = newWidth < 768 ? 0.90 : 0.70
+            let targetScale = (targetWidthPct * visibleWidth) / totalPlaneWidth
+            
+            // Strictly limit zoom based on height so the tops of the heads/ears are never clipped
+            const maxScaleByHeight = (1.25 * visibleHeight) / planeHeight
+            targetScale = Math.min(targetScale, maxScaleByHeight)
+            
+            scene.scale.set(targetScale, targetScale, targetScale)
+            
+            // Ensure planes stay flawlessly adjacent regardless of scale
+            panelLeft.position.x = -planeWidth
+            panelRight.position.x = planeWidth
+            panelLeft.scale.setScalar(1.0)
+            panelCenter.scale.setScalar(1.0)
+            panelRight.scale.setScalar(1.0)
         }
         window.addEventListener('resize', onResize)
         onResize()
@@ -271,16 +276,11 @@ export function Hero() {
                     })}
                 </div>
 
-                <h1 className="font-outfit font-black tracking-tighter uppercase text-[10vw] md:text-[6rem] lg:text-[8rem] leading-none text-foreground/90 drop-shadow-[0_0_40px_rgba(var(--primary-rgb),0.2)]">
-                    HANVITH SAI
-                </h1>
-                <h1 className="font-outfit font-black tracking-tighter uppercase text-[10vw] md:text-[6rem] lg:text-[8rem] leading-none text-transparent bg-clip-text bg-gradient-to-b from-foreground/80 to-transparent -mt-2 md:-mt-4">
-                    ALLA
+                <h1 className="font-outfit font-black tracking-tighter uppercase text-[5.5vw] md:text-[3.5rem] lg:text-[4.5rem] leading-none text-foreground/90 drop-shadow-[0_0_40px_rgba(var(--primary-rgb),0.2)]">
+                    HANVITH SAI ALLA
                 </h1>
             </div>
             
-            {/* Fade bottom edge smoothly into next section */}
-            <div className="absolute bottom-0 w-full h-40 bg-gradient-to-t from-background to-transparent z-20 pointer-events-none" />
         </section>
     )
 }
