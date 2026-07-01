@@ -1,3 +1,15 @@
+/**
+ * @file projects.tsx
+ * @description Renders the featured projects section on the main page.
+ * Displays a grid of project cards with links to details and source code.
+ * @dependencies
+ * - lucide-react (Github, ArrowRight)
+ * - next/link
+ * - framer-motion (motion)
+ * - @/components/ui/motion-wrapper (FadeIn)
+ * - @/lib/project-data (getAllProjects)
+ */
+
 "use client"
 
 import { ExternalLink, Github, ArrowRight } from "lucide-react"
@@ -6,8 +18,10 @@ import { motion } from "framer-motion"
 import { FadeIn } from "@/components/ui/motion-wrapper"
 import { getAllProjects } from "@/lib/project-data"
 
-import { MomentumCard } from "@/components/ui/momentum-card"
-
+/**
+ * Projects component that fetches and displays featured projects.
+ * @returns {JSX.Element} The rendered featured projects section.
+ */
 export function Projects() {
     const projects = getAllProjects();
 
@@ -35,44 +49,42 @@ export function Projects() {
                             transition={{ duration: 0.5, delay: index * 0.1 }}
                             className="h-full"
                         >
-                            <MomentumCard>
-                                <div className="h-full group relative rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-lg hover:border-primary/20 flex flex-col">
-                                    <Link href={`/projects/${project.slug}`} className="absolute inset-0 z-0" prefetch={false}>
-                                        <span className="sr-only">View project {project.title}</span>
-                                    </Link>
-                                    <div className="mb-4 relative z-10 pointer-events-none">
-                                        <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">{project.title}</h3>
-                                        <p className="mt-2 text-muted-foreground text-sm line-clamp-3">
-                                            {project.description}
-                                        </p>
-                                    </div>
-
-                                    <div className="flex flex-wrap gap-2 mb-6 relative z-10 pointer-events-none">
-                                        {project.tags.map(tag => (
-                                            <span key={tag} className="inline-flex items-center rounded-md bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    <div className="mt-auto flex items-center gap-4 pt-4 border-t border-border/50 relative z-20">
-                                        <Link
-                                            href={project.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-2 text-sm font-medium hover:underline hover:text-primary transition-colors"
-                                        >
-                                            <Github className="h-4 w-4" /> Source Code
-                                        </Link>
-                                        <Link
-                                            href={`/projects/${project.slug}`}
-                                            className="flex items-center gap-2 text-sm font-medium hover:underline hover:text-primary transition-colors ml-auto"
-                                        >
-                                            Details <ArrowRight className="h-4 w-4" />
-                                        </Link>
-                                    </div>
+                            <div className="h-full group relative rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-lg hover:border-primary/20 flex flex-col">
+                                <Link href={`/projects/${project.slug}`} className="absolute inset-0 z-0" prefetch={false}>
+                                    <span className="sr-only">View project {project.title}</span>
+                                </Link>
+                                <div className="mb-4 relative z-10 pointer-events-none">
+                                    <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">{project.title}</h3>
+                                    <p className="mt-2 text-muted-foreground text-sm line-clamp-3">
+                                        {project.description}
+                                    </p>
                                 </div>
-                            </MomentumCard>
+
+                                <div className="flex flex-wrap gap-2 mb-6 relative z-10 pointer-events-none">
+                                    {project.tags.map(tag => (
+                                        <span key={tag} className="inline-flex items-center rounded-md bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div className="mt-auto flex items-center gap-4 pt-4 border-t border-border/50 relative z-20">
+                                    <Link
+                                        href={project.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center gap-2 text-sm font-medium hover:underline hover:text-primary transition-colors"
+                                    >
+                                        <Github className="h-4 w-4" /> Source Code
+                                    </Link>
+                                    <Link
+                                        href={`/projects/${project.slug}`}
+                                        className="flex items-center gap-2 text-sm font-medium hover:underline hover:text-primary transition-colors ml-auto"
+                                    >
+                                        Details <ArrowRight className="h-4 w-4" />
+                                    </Link>
+                                </div>
+                            </div>
                         </motion.div>
                     ))}
                 </div>
