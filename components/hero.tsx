@@ -19,6 +19,7 @@ const fragmentShader = `
     uniform vec3 glowColor;
     uniform float hoverState;
     uniform float baseOpacity;
+    uniform float isLightMode;
 
     void main() {
         // Subtle texture zoom on hover
@@ -31,14 +32,23 @@ const fragmentShader = `
         vec4 texColor = texture2D(tDiffuse, mappedUv);
         
         // GLOBAL RECTANGULAR FADE
-        // Keeps the full height/width of the poster visible, only fading the extreme borders
         vec2 globalUv = vec2(vUv.x * 0.3333 + uvOffset, vUv.y);
         
-        // Fade the left and right edges of the entire triptych
-        float maskX = smoothstep(0.0, 0.08, globalUv.x) * smoothstep(1.0, 0.92, globalUv.x);
+        // Slightly soften the horizontal edges (4% in light mode, 8% in dark mode) so it's not a sharp cut
+        float fadeAmountX = mix(0.08, 0.04, isLightMode);
+        float maskX = smoothstep(0.0, fadeAmountX, globalUv.x) * smoothstep(1.0, 1.0 - fadeAmountX, globalUv.x);
         
-        // Fade the top and bottom edges (slightly tighter to preserve icons/dashboards)
-        float maskY = smoothstep(0.0, 0.05, globalUv.y) * smoothstep(1.0, 0.95, globalUv.y);
+        // Bottom fade is 0.35 in light mode. Top fade is 50% of that (0.175)
+        float fadeBottom = mix(0.15, 0.35, isLightMode); 
+        float fadeTop = mix(0.15, 0.175, isLightMode);
+        
+        // Base smoothstep for top
+        float topFadeBase = smoothstep(1.0, 1.0 - fadeTop, globalUv.y);
+        
+        // 25% less intensity for light mode top fade: it only drops to 0.25 (25% opacity) instead of 0.0 (full transparent)
+        float topFadeFinal = mix(topFadeBase, mix(topFadeBase, 1.0, 0.25), isLightMode);
+        
+        float maskY = smoothstep(0.0, fadeBottom, globalUv.y) * topFadeFinal;
         
         float alphaMask = maskX * maskY;
         
@@ -104,7 +114,8 @@ export function Hero() {
                     uvOffset: { value: offsetX },
                     glowColor: { value: new THREE.Color(0x00ffff) },
                     hoverState: { value: 0.0 },
-                    baseOpacity: { value: 1.0 }
+                    baseOpacity: { value: 1.0 },
+                    isLightMode: { value: 0.0 }
                 },
                 transparent: true,
                 depthWrite: false, 
@@ -164,16 +175,20 @@ export function Hero() {
             const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
             const visibleWidth = visibleHeight * camera.aspect
             
-            // Calculate scale to cover a wide space, zooming out slightly to reveal full faces
+            // Calculate scale to cover a much wider horizontal space
             const totalPlaneWidth = planeWidth * 3
-            const targetWidthPct = newWidth < 768 ? 0.90 : 0.70
+            const targetWidthPct = newWidth < 768 ? 1.0 : 0.95
             let targetScale = (targetWidthPct * visibleWidth) / totalPlaneWidth
             
-            // Strictly limit zoom based on height so the tops of the heads/ears are never clipped
-            const maxScaleByHeight = (1.25 * visibleHeight) / planeHeight
+            // Loosen the height restriction to allow the image to expand horizontally
+            const maxScaleByHeight = (1.6 * visibleHeight) / planeHeight
             targetScale = Math.min(targetScale, maxScaleByHeight)
             
-            scene.scale.set(targetScale, targetScale, targetScale)
+            // Apply a strict 30% zoom out of the pandas vertically as requested
+            const baseScale = targetScale * 0.70
+            
+            // Stretch the horizontal width to fill the screen without changing the height zoom
+            scene.scale.set(baseScale * 1.4, baseScale, baseScale)
             
             // Ensure planes stay flawlessly adjacent regardless of scale
             panelLeft.position.x = -planeWidth
@@ -203,6 +218,7 @@ export function Hero() {
                 // Dynamic glow colors based on active theme
                 const glowColorHex = isLight ? 0x0055ff : 0x00ffff
                 material.uniforms.glowColor.value.setHex(glowColorHex)
+                material.uniforms.isLightMode.value = isLight ? 1.0 : 0.0
 
                 if (currentlyHovered) {
                     if (panel === currentlyHovered) {
@@ -265,7 +281,7 @@ export function Hero() {
                                 <p 
                                     className={`text-xs md:text-2xl uppercase whitespace-nowrap transition-all duration-500 ${
                                         isHovered 
-                                        ? 'font-semibold tracking-[0.4em] md:tracking-[0.5em] text-primary drop-shadow-[0_0_30px_rgba(var(--primary-rgb),1)] scale-125 md:scale-150' 
+                                        ? 'font-semibold tracking-[0.32em] md:tracking-[0.4em] text-primary drop-shadow-[0_0_30px_rgba(var(--primary-rgb),1)] scale-125 md:scale-150' 
                                         : `font-light tracking-[0.3em] md:tracking-[0.4em] scale-100 ${isDimmed ? 'text-muted-foreground/30' : 'text-muted-foreground/70'}`
                                     }`}
                                 >
@@ -276,7 +292,7 @@ export function Hero() {
                     })}
                 </div>
 
-                <h1 className="font-outfit font-black tracking-tighter uppercase text-[5.5vw] md:text-[3.5rem] lg:text-[4.5rem] leading-none text-foreground/90 drop-shadow-[0_0_40px_rgba(var(--primary-rgb),0.2)]">
+                <h1 className="font-outfit font-black tracking-[0.02em] uppercase text-[5.5vw] md:text-[3.5rem] lg:text-[4.5rem] leading-none text-foreground/90 drop-shadow-[0_0_40px_rgba(var(--primary-rgb),0.2)]">
                     HANVITH SAI ALLA
                 </h1>
             </div>
