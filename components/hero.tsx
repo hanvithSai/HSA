@@ -1,43 +1,286 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { FadeIn, SlideUp } from "@/components/ui/motion-wrapper"
-import { TypewriterEffect } from "@/components/ui/typewriter-effect"
+import * as THREE from "three"
+import { useEffect, useRef, useState } from "react"
+import { useTheme } from "next-themes"
+
+const vertexShader = `
+    varying vec2 vUv;
+    void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+`
+
+const fragmentShader = `
+    varying vec2 vUv;
+    uniform sampler2D tDiffuse;
+    uniform float uvOffset;
+    uniform vec3 glowColor;
+    uniform float hoverState;
+    uniform float baseOpacity;
+
+    void main() {
+        // Subtle texture zoom on hover
+        vec2 center = vec2(0.5, 0.5);
+        vec2 zoomedUv = (vUv - center) * (1.0 - 0.05 * hoverState) + center;
+        
+        vec2 mappedUv = zoomedUv;
+        mappedUv.x = mappedUv.x * 0.3333 + uvOffset;
+
+        vec4 texColor = texture2D(tDiffuse, mappedUv);
+        
+        // GLOBAL RECTANGULAR FADE
+        // Keeps the full height/width of the poster visible, only fading the extreme borders
+        vec2 globalUv = vec2(vUv.x * 0.3333 + uvOffset, vUv.y);
+        
+        // Fade the left and right edges of the entire triptych
+        float maskX = smoothstep(0.0, 0.08, globalUv.x) * smoothstep(1.0, 0.92, globalUv.x);
+        
+        // Fade the top and bottom edges (slightly tighter to preserve icons/dashboards)
+        float maskY = smoothstep(0.0, 0.05, globalUv.y) * smoothstep(1.0, 0.95, globalUv.y);
+        
+        float alphaMask = maskX * maskY;
+        
+        // Border Highlight (Glows the edges of the individually hovered panel)
+        float borderDistX = abs(vUv.x - 0.5);
+        float borderDistY = abs(vUv.y - 0.5);
+        float borderGlow = smoothstep(0.48, 0.5, borderDistX) + smoothstep(0.48, 0.5, borderDistY);
+        borderGlow = clamp(borderGlow, 0.0, 1.0);
+
+        float alpha = texColor.a * alphaMask * baseOpacity;
+        vec3 baseColor = texColor.rgb;
+
+        vec3 highlightColor = glowColor * hoverState;
+        
+        // Additive highlight + glowing border effect
+        vec3 finalColor = baseColor + (highlightColor * 0.4 * baseColor) + (borderGlow * highlightColor * 0.5);
+        
+        gl_FragColor = vec4(finalColor, alpha);
+    }
+`
 
 export function Hero() {
-    const roles = [
-        { text: "Software" },
-        { text: "Engineer" },
-        { text: "|" },
-        { text: "AI" },
-        { text: "Architect" },
-        { text: "|" },
-        { text: "Product" },
-        { text: "Manager" },
-    ];
+    const mountRef = useRef<HTMLDivElement>(null)
+    const { theme } = useTheme()
+    const themeRef = useRef(theme)
+    const [activeVertical, setActiveVertical] = useState<string | null>(null)
+
+    useEffect(() => {
+        themeRef.current = theme
+    }, [theme])
+
+    useEffect(() => {
+        if (!mountRef.current) return
+        const currentMount = mountRef.current
+
+        const scene = new THREE.Scene()
+        
+        // Shift up to ensure the panda faces sit beautifully above the typography
+        scene.position.y = 0.8
+
+        const camera = new THREE.PerspectiveCamera(50, currentMount.clientWidth / currentMount.clientHeight, 0.1, 100)
+        camera.position.z = 6.0 
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+        renderer.setSize(currentMount.clientWidth, currentMount.clientHeight)
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+        currentMount.appendChild(renderer.domElement)
+
+        const textureLoader = new THREE.TextureLoader()
+        const textureURL = '/panda3v4.png'
+
+        const createMaterial = (offsetX: number) => {
+            const tex = textureLoader.load(textureURL)
+            tex.colorSpace = THREE.SRGBColorSpace
+            tex.wrapS = THREE.ClampToEdgeWrapping
+            tex.wrapT = THREE.ClampToEdgeWrapping
+
+            return new THREE.ShaderMaterial({
+                vertexShader,
+                fragmentShader,
+                uniforms: {
+                    tDiffuse: { value: tex },
+                    uvOffset: { value: offsetX },
+                    glowColor: { value: new THREE.Color(0x00ffff) },
+                    hoverState: { value: 0.0 },
+                    baseOpacity: { value: 1.0 }
+                },
+                transparent: true,
+                depthWrite: false, 
+            })
+        }
+
+        const matLeft = createMaterial(0.0)
+        const matCenter = createMaterial(0.333)
+        const matRight = createMaterial(0.666)
+
+        // Perfect geometric proportions for the new tall 3-panel image without stretching
+        const planeWidth = 1.4
+        const planeHeight = 4.6
+        const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight)
+
+        const panelLeft = new THREE.Mesh(geometry, matLeft)
+        panelLeft.position.x = -planeWidth
+        panelLeft.userData = { vertical: 'ENGINEER' }
+
+        const panelCenter = new THREE.Mesh(geometry, matCenter)
+        panelCenter.position.x = 0
+        panelCenter.userData = { vertical: 'ANALYST' }
+
+        const panelRight = new THREE.Mesh(geometry, matRight)
+        panelRight.position.x = planeWidth
+        panelRight.userData = { vertical: 'PRODUCT' }
+
+        scene.add(panelLeft, panelCenter, panelRight)
+        const panels = [panelLeft, panelCenter, panelRight]
+
+        const raycaster = new THREE.Raycaster()
+        const mouse = new THREE.Vector2(-1000, -1000)
+
+        const onMouseMove = (event: MouseEvent) => {
+            const rect = currentMount.getBoundingClientRect()
+            if (!rect) return
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1
+        }
+
+        const onMouseLeave = () => {
+            mouse.set(-1000, -1000)
+        }
+
+        window.addEventListener('mousemove', onMouseMove)
+        currentMount.addEventListener('mouseleave', onMouseLeave)
+
+        const onResize = () => {
+            if (!currentMount) return
+            const newWidth = currentMount.clientWidth
+            const newHeight = currentMount.clientHeight
+            camera.aspect = newWidth / newHeight
+            camera.updateProjectionMatrix()
+            renderer.setSize(newWidth, newHeight)
+            
+            const scale = Math.min(1, newWidth / 1200)
+            scene.scale.set(scale, scale, scale)
+            
+            if (newWidth < 768) {
+                panelLeft.position.x = -planeWidth * 0.7
+                panelRight.position.x = planeWidth * 0.7
+                panelLeft.scale.setScalar(0.7)
+                panelCenter.scale.setScalar(0.7)
+                panelRight.scale.setScalar(0.7)
+            } else {
+                panelLeft.position.x = -planeWidth
+                panelRight.position.x = planeWidth
+                panelLeft.scale.setScalar(1.0)
+                panelCenter.scale.setScalar(1.0)
+                panelRight.scale.setScalar(1.0)
+            }
+        }
+        window.addEventListener('resize', onResize)
+        onResize()
+
+        let animationFrameId: number
+
+        const animate = () => {
+            animationFrameId = requestAnimationFrame(animate)
+
+            raycaster.setFromCamera(mouse, camera)
+            const intersects = raycaster.intersectObjects(panels)
+            const currentlyHovered = intersects.length > 0 ? intersects[0].object : null
+
+            let hoveredName = null
+
+            panels.forEach((panel) => {
+                const material = panel.material as THREE.ShaderMaterial
+                
+                const isLight = themeRef.current === 'light'
+                // Dynamic glow colors based on active theme
+                const glowColorHex = isLight ? 0x0055ff : 0x00ffff
+                material.uniforms.glowColor.value.setHex(glowColorHex)
+
+                if (currentlyHovered) {
+                    if (panel === currentlyHovered) {
+                        hoveredName = panel.userData.vertical
+                        material.uniforms.baseOpacity.value = THREE.MathUtils.lerp(material.uniforms.baseOpacity.value, 1.0, 0.1)
+                        material.uniforms.hoverState.value = THREE.MathUtils.lerp(material.uniforms.hoverState.value, 1.0, 0.1)
+                    } else {
+                        // Dim non-hovered
+                        material.uniforms.baseOpacity.value = THREE.MathUtils.lerp(material.uniforms.baseOpacity.value, 0.5, 0.1)
+                        material.uniforms.hoverState.value = THREE.MathUtils.lerp(material.uniforms.hoverState.value, 0.0, 0.1)
+                    }
+                } else {
+                    material.uniforms.baseOpacity.value = THREE.MathUtils.lerp(material.uniforms.baseOpacity.value, 1.0, 0.1)
+                    material.uniforms.hoverState.value = THREE.MathUtils.lerp(material.uniforms.hoverState.value, 0.0, 0.1)
+                }
+            })
+
+            setActiveVertical(hoveredName)
+            renderer.render(scene, camera)
+        }
+
+        animate()
+
+        return () => {
+            window.removeEventListener('mousemove', onMouseMove)
+            currentMount.removeEventListener('mouseleave', onMouseLeave)
+            window.removeEventListener('resize', onResize)
+            cancelAnimationFrame(animationFrameId)
+
+            panels.forEach(p => {
+                p.geometry.dispose();
+                (p.material as THREE.ShaderMaterial).uniforms.tDiffuse.value.dispose();
+                (p.material as THREE.Material).dispose();
+            })
+            renderer.dispose()
+
+            if (currentMount.contains(renderer.domElement)) {
+                currentMount.removeChild(renderer.domElement)
+            }
+        }
+    }, [])
 
     return (
-        <section className="relative overflow-hidden py-32 md:py-48 lg:py-60">
-            <div className="container mx-auto px-4 md:px-6 flex flex-col items-center text-center space-y-8">
-                <div className="space-y-6 max-w-4xl">
-                    <FadeIn>
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70 pb-4">
-                            Hanvith Sai Alla
-                        </h1>
-                    </FadeIn>
+        <section className="relative w-full h-[100vh] min-h-[700px] overflow-hidden flex flex-col items-center justify-center bg-transparent -mt-24 pt-24">
+            
+            {/* Immersive 3D Canvas Background */}
+            <div ref={mountRef} className="absolute inset-0 z-10 cursor-crosshair" />
 
-                    <SlideUp delay={0.2}>
-                        <TypewriterEffect words={roles} className="text-primary/90" />
-                    </SlideUp>
-
-                    <SlideUp delay={0.4}>
-                        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto font-body">
-                            Building innovative solutions with a focus on full-stack development, AI, and Machine Learning.
-                        </p>
-                    </SlideUp>
+            {/* Foreground Integrated Typography natively tracking the Dark/Day theme */}
+            <div className="z-20 flex flex-col items-center pointer-events-none text-center transform translate-y-32 md:translate-y-40 w-full">
+                
+                {/* Domain / Vertical Names Row - Sits on the lower image */}
+                <div className="mb-4 md:mb-6 h-12 flex items-center justify-center w-full max-w-5xl mx-auto px-4">
+                    {['ENGINEER', 'ANALYST', 'PRODUCT'].map((domain) => {
+                        const isHovered = activeVertical === domain;
+                        const isDimmed = activeVertical && !isHovered;
+                        
+                        return (
+                            <div key={domain} className="flex-1 flex justify-center">
+                                <p 
+                                    className={`text-xs md:text-2xl uppercase whitespace-nowrap transition-all duration-500 ${
+                                        isHovered 
+                                        ? 'font-semibold tracking-[0.4em] md:tracking-[0.5em] text-primary drop-shadow-[0_0_30px_rgba(var(--primary-rgb),1)] scale-125 md:scale-150' 
+                                        : `font-light tracking-[0.3em] md:tracking-[0.4em] scale-100 ${isDimmed ? 'text-muted-foreground/30' : 'text-muted-foreground/70'}`
+                                    }`}
+                                >
+                                    {domain}
+                                </p>
+                            </div>
+                        )
+                    })}
                 </div>
 
+                <h1 className="font-outfit font-black tracking-tighter uppercase text-[10vw] md:text-[6rem] lg:text-[8rem] leading-none text-foreground/90 drop-shadow-[0_0_40px_rgba(var(--primary-rgb),0.2)]">
+                    HANVITH SAI
+                </h1>
+                <h1 className="font-outfit font-black tracking-tighter uppercase text-[10vw] md:text-[6rem] lg:text-[8rem] leading-none text-transparent bg-clip-text bg-gradient-to-b from-foreground/80 to-transparent -mt-2 md:-mt-4">
+                    ALLA
+                </h1>
             </div>
+            
+            {/* Fade bottom edge smoothly into next section */}
+            <div className="absolute bottom-0 w-full h-40 bg-gradient-to-t from-background to-transparent z-20 pointer-events-none" />
         </section>
     )
 }
