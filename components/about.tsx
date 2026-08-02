@@ -16,7 +16,7 @@ export function About() {
                         <SlideUp delay={0.2}>
                             <div className="prose dark:prose-invert max-w-none text-muted-foreground text-lg leading-relaxed">
                                 <p>
-                                    Computer Science undergraduate with 2 product internships, having owned merchant operations workflows, authored BRD/PRD documentation, and built scalable data-driven products, analytics dashboards, and internal platforms. Combines technical fluency in SQL, Python, and system design with product thinking, translating ambiguous business and user problems into scoped requirements, measurable KPIs, and shipped improvements. Proven ability to own processes end-to-end in fast-paced, cross-functional environments, driving measurable gains in engagement, retention, and operational efficiency, with the technical depth to collaborate fluently with engineering on feasibility and tradeoffs.
+                                    I am eager to contribute to collaborative and innovative environments, leveraging my skills to foster diverse perspectives and drive growth and breakthroughs.
                                 </p>
                             </div>
                         </SlideUp>

@@ -11,8 +11,6 @@ export function Hero() {
         { text: "|" },
         { text: "Product" },
         { text: "Manager" }
-       
-        
     ];
 
     return (
