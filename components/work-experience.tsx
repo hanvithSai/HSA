@@ -25,10 +25,10 @@ const experience: Experience[] = [
         period: "FEB 2026 - MAR 2026",
         type: "Remote",
         responsibilities: [
-            "Executed customer engagement campaigns (avg 7/week) across WhatsApp and SMS for 4 merchants, covering payment reminders, leads and promotions, improving response rates by 25%",
-            "Segmented users based on payment activity; analyzed USSD data to identify conversion opportunities and improve targeting",
-            "Prototyped a campaign reporting dashboard tracking CTR, delivery rates, and status, reducing reporting effort by 80%",
-            "Owned merchant requests across business operations, implementing a tracking system that improved turnaround time by 30% and informed scalable product enhancements"
+            "Prototyped a campaign analytics dashboard, reducing manual reporting by 80% through visibility into key KPIs like CTR, delivery rate, and campaign status, enabling data-driven decision-making across merchant accounts",
+            "Improved customer engagement by 25% across 4 enterprise merchants by cleaning and validating datasets in Excel, executing targeted WhatsApp and SMS campaigns (avg 7/week), and A/B testing messaging",
+            "Segmented 10,000+ users into behavioral cohorts and analyzed 12+ months of USSD payment transaction data to identify conversion opportunities and inform campaign strategy",
+            "Owned merchant operations workflows end-to-end, improving issue turnaround time by 30% through a centralized request-tracking system, and presented 3+ scalable product enhancement proposals to internal stakeholders based on recurring merchant pain points and operational feedback"
         ]
     },
     // {
@@ -53,40 +53,42 @@ const experience: Experience[] = [
     //     }
     // },
     {
-        role: "Business Development Intern",
-        company: "Australian Institute of Advanced Technologies",
+        role: "Product Engineer Intern",
+        company: "Australian Institute of Advanced Technologies (AIAT)",
         period: "JUL 2025 - OCT 2025",
         type: "Remote",
         responsibilities: [
-            "Supervised end-to-end website development for AIAT India by coordinating developers and UI/UX designers, ensuring alignment with product vision and user needs, resulting in a 25% improvement in user engagement.",
-            "Designed and implemented an internal customer dashboard using data visualization tools to track 1,000+ customer records, enabling milestone-based performance assessments and improving retention by 18%."
+            "Evaluated build-vs-buy options for an LMS by authoring BRD/PRD documentation and analyzing cost (INR 10L), timelines, and usage, recommending a subscription-based solution",
+            "Led end-to-end delivery of the AIAT India website, coordinating designers and developers to launch to production, driving a 25% increase in user engagement and 5,000+ impressions within the first 2 months",
+            "Improved content production efficiency by 65% by orchestrating a human-in-the-loop AI video generation workflow using Synthesia for curriculum engineering"
         ]
     },
     {
         role: "Software Engineering Intern",
         company: "ByteCounsel PVT. LTD.",
-        period: "DEC 2024 - MAR 2025",
+        period: "Jan 2025 - MAR 2025",
         type: "Remote",
         responsibilities: [
-            "Developed a high-performance landing page using Next.js, ShadCN UI, and Tailwind CSS, improving the UI responsiveness and usability: Gaveled, which is hosted on AWS for reliable performance and availability."
+            "Designed and developed the Gaveled landing page, a legal tech services platform, using Next.js, TypeScript, and Tailwind CSS, increasing site traffic by 60% within the first month while reducing image asset size by 92%",
+            "Partnered with product and engineering to define user journey validation criteria for an AI-driven CI/CD testing agent (Browser-Use framework, Python, Playwright, LLMs), reducing deployment errors by 25% and surfacing release-quality issues before rollout"
         ]
     }
 ]
 
 const TextReveal = ({ text, className }: { text: string; className?: string }) => {
     return (
-        <span className={`inline-block whitespace-pre-wrap ${className}`}>
+        <span className={`inline ${className ?? ""}`}>
             {text.split(" ").map((word, i) => (
-                <span key={i} className="inline-block mr-1 overflow-hidden">
+                <span key={i} className="inline-block mr-1">
                     <motion.span
-                        initial={{ x: 20, opacity: 0 }}
-                        whileInView={{ x: 0, opacity: 1 }}
+                        initial={{ opacity: 0, y: 8 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         transition={{
-                            duration: 0.5,
-                            delay: i * 0.1,
+                            duration: 0.4,
+                            delay: i * 0.05,
                             ease: "easeOut"
                         }}
-                        viewport={{ once: false }}
+                        viewport={{ once: true }}
                         className="inline-block"
                     >
                         {word}

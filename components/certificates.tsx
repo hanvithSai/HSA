@@ -21,8 +21,7 @@ export function Certificates() {
                                 Certificates & Awards
                             </h2>
                             <p className="text-muted-foreground max-w-2xl">
-                                A collection of certifications, workshops, and hackathon
-                                achievements throughout my journey.
+                                Certifications spanning product, cloud, AI, agile, and analytics — including Google Cloud GAIL, OCI Foundations, Agentforce, McKinsey Forward, and AWS AI & ML Scholars.
                             </p>
                         </div>
                         <Link href="/certificates">

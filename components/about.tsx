@@ -15,9 +15,6 @@ export function About() {
                     <div className="md:col-span-2 space-y-6">
                         <SlideUp delay={0.2}>
                             <div className="prose dark:prose-invert max-w-none text-muted-foreground text-lg leading-relaxed">
-                                <p className="mb-4">
-                                    As a versatile and adaptable individual, I am deeply passionate about technology and thrive on tackling diverse challenges. Committed to continuous learning and growth, I was focused on full-stack development (MERN), AI/ML and now transitioning to Product Management.
-                                </p>
                                 <p>
                                     I am eager to contribute to collaborative and innovative environments, leveraging my skills to foster diverse perspectives and drive growth and breakthroughs.
                                 </p>

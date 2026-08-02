@@ -10,50 +10,98 @@ export interface Project {
     techStack: string[];
     howItWorks: string[];
     gallery: { img: string; title: string }[];
+    featured?: boolean;
 }
 
 export const projects: Project[] = [
     {
-        slug: "ai-lyrics-generator",
-        title: "AI-Based Lyrics Generator",
-        description: "Built an AI-powered songwriting assistant using Gradio, OpenAI. Designed for music directors and lyricists with multilingual support.",
-        tags: ["Python", "Gradio", "OpenAI", "AI"],
-        techStack: ["Python", "Gradio", "OpenAI API", "LangChain"],
-        link: "#",
-        github: "https://github.com/hanvithSai/ALG.git",
-        problemStatement: "Songwriters and music directors often struggle with creative blocks or finding the right words in different languages. The process can be time-consuming and inefficient.",
+        slug: "transitops",
+        title: "TransitOps",
+        description:
+            "End-to-end transport operations platform that digitizes vehicle, driver, dispatch, maintenance, and expense management with strict business rules and operational analytics.",
+        tags: ["MERN", "React 19", "Express 5", "MongoDB", "RBAC", "Product"],
+        techStack: [
+            "React 19",
+            "Vite 8",
+            "Tailwind CSS v4",
+            "React Router v7",
+            "Recharts",
+            "Node.js",
+            "Express 5",
+            "MongoDB",
+            "Mongoose 9",
+            "JWT",
+            "RBAC",
+            "bcrypt",
+            "Node-cron",
+            "GitHub Actions",
+            "Docker",
+            "Vercel",
+            "Render",
+            "MongoDB Atlas"
+        ],
+        link: "https://transitops-han.vercel.app",
+        github: "https://github.com/hanvithSai/TransitOps",
+        problemStatement:
+            "Fleet operators often rely on fragmented spreadsheets and manual processes for vehicles, drivers, dispatch, maintenance, and expenses — leading to compliance gaps, data integrity issues, and limited visibility for fleet managers, safety officers, and finance analysts.",
         howItWorks: [
-            "Users input a theme, mood, or initial lyrics into the Gradio interface.",
-            "The application sends prompts to the OpenAI API, leveraging a fine-tuned model for lyrical creativity.",
-            "Generated lyrics are presented to the user, who can refine them or ask for variations.",
-            "Supports multiple languages to assist in cross-cultural music production."
+            "Driver Management: track qualifications, employment status, and automate license expiry tracking for continuous regulatory compliance.",
+            "Vehicle Lifecycle Management: manage fleet inventory, capacity, odometer readings, and status — vehicles with history are retired (not hard-deleted) to preserve trip, maintenance, fuel, and expense records.",
+            "Trip Dispatch & Tracking: assign drivers and vehicles to trips; monitor cargo weights, planned vs actual distances, fuel consumption, and revenue.",
+            "Maintenance Workflow: track repair activities, costs, and vehicle downtime to optimize fleet health and longevity.",
+            "Operational Expenses: record fuel purchases, tolls, and general expenses linked directly to specific trips or vehicles.",
+            "Dashboard & Analytics: surface fleet utilization, active trips, and critical KPIs for operational decision-making.",
+            "Financial Reporting: generate and export operational cost and ROI reports in CSV format for finance analysts.",
+            "Shipped MVP Phases 1–8 to production on Vercel + Render + MongoDB Atlas with GitHub Actions CI (8 backend suites / 53 tests) and role-based access for admins, fleet managers, drivers, safety officers, and financial analysts."
         ],
         gallery: [
-            { img: 'https://images.unsplash.com/photo-1516280440614-6697288d5d38', title: 'Interface' },
-            { img: 'https://images.unsplash.com/photo-1526218626217-dc65a29bb444', title: 'Generation Process' },
-            { img: 'https://images.unsplash.com/photo-1507838153414-b4b713384ebd', title: 'Results' }
-        ]
+            { img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957", title: "Fleet Operations Dashboard" },
+            { img: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d", title: "Trip Dispatch & Tracking" },
+            { img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d", title: "Fleet & Logistics Management" }
+        ],
+        featured: true
+    },
+    {
+        slug: "resumescreener",
+        title: "ResumeScreener - Autonomous Resume Evaluator",
+        description: "Configurable candidate evaluation framework with modular AI-powered screening workflows using OpenAI, Gemini, and n8n.",
+        tags: ["n8n", "OpenAI", "Gemini", "AI Agents", "Product"],
+        techStack: ["n8n", "OpenAI", "Gemini", "Python", "Workflow Automation"],
+        github: "https://github.com/hanvithSai/resumescreener.git",
+        problemStatement:
+            "Recruiters spend significant time manually screening resumes, leading to inconsistent evaluations and slow hiring cycles.",
+        howItWorks: [
+            "Translated recruiter hiring workflows into a configurable candidate evaluation framework for role-specific, explainable resume assessments.",
+            "Crafted a modular screening workflow integrating resume parsing, candidate matching, scoring, and feedback generation for auditable evaluations.",
+            "Automated AI-powered resume evaluation using OpenAI, Gemini, and n8n, reducing manual screening effort by 75% while processing 100+ resumes per run in approximately 15 seconds each."
+        ],
+        gallery: [
+            { img: "https://images.unsplash.com/photo-1586281380349-632531db7ed4", title: "Screening Workflow" },
+            { img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40", title: "Evaluation Dashboard" },
+            { img: "https://images.unsplash.com/photo-1521791136064-7986c2920216", title: "Candidate Scoring" }
+        ],
+        featured: true
     },
     {
         slug: "suma-audience-engagement",
         title: "Suma - Audience Engagement Platform",
-        description: "Developed a web application using Next.js, Tailwind CSS, and MongoDB for large-scale audience interaction at events.",
-        tags: ["Next.js", "Tailwind CSS", "MongoDB", "Google OAuth"],
-        techStack: ["Next.js", "Tailwind CSS", "MongoDB", "Google OAuth", "Socket.io"],
-        link: "#",
+        description: "Real-time audience engagement platform for live events with polls, quizzes, Q&A, chat, and AI-powered moderation at scale.",
+        tags: ["Next.js", "Product", "Real-time", "AI Moderation"],
+        techStack: ["Next.js", "TypeScript", "Supabase", "Ably", "MongoDB", "PostgreSQL"],
         github: "https://github.com/hanvithSai/suma.git",
-        problemStatement: "Large events often lack real-time interaction between speakers and the audience, leading to disengagement and missed feedback opportunities.",
+        problemStatement:
+            "Low audience participation is a key challenge in live events, limiting interaction between speakers and attendees.",
         howItWorks: [
-            "Event organizers create sessions and share a unique code or QR link.",
-            "Audience members join via their devices using Google OAuth for secure access.",
-            "They can participate in live polls, Q&A sessions, and give real-time feedback.",
-            "Organizers view analytics and engagement metrics on a dashboard."
+            "Identified low audience participation as a key challenge in live events and designed an engagement platform centered around interactive experiences including polls, quizzes, Q&A, and chat.",
+            "Defined product requirements balancing user experience, scalability, and real-time responsiveness, supporting up to 1M concurrent users with sub-200 ms latency.",
+            "Prioritized AI-powered moderation and anonymous participation over new engagement features, judging trust and safety as prerequisites for adoption at scale."
         ],
         gallery: [
-            { img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87', title: 'Event Dashboard' },
-            { img: 'https://images.unsplash.com/photo-1551818255-e6e10975bc17', title: 'Live Polls' },
-            { img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7', title: 'Audience View' }
-        ]
+            { img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87", title: "Event Dashboard" },
+            { img: "https://images.unsplash.com/photo-1551818255-e6e10975bc17", title: "Live Polls" },
+            { img: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7", title: "Audience View" }
+        ],
+        featured: true
     },
     {
         slug: "whimsical-frames",
@@ -101,6 +149,10 @@ export const projects: Project[] = [
 
 export function getAllProjects(): Project[] {
     return projects;
+}
+
+export function getFeaturedProjects(): Project[] {
+    return projects.filter((project) => project.featured);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

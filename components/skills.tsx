@@ -4,32 +4,42 @@ import { FadeIn, SlideUp } from "@/components/ui/motion-wrapper"
 
 const skillCategories = [
     {
-        title: "Programming Languages",
-        skills: ["Python", "JavaScript", "TypeScript", "SQL"]
+        title: "Product & Strategy",
+        skills: [
+            "Requirement Gathering",
+            "PRD/BRD Authoring",
+            "Roadmap Prioritization",
+            "Stakeholder Management",
+            "User Segmentation",
+            "A/B Testing",
+            "Agile/Scrum"
+        ]
     },
     {
-        title: "Frameworks",
-        skills: ["React.js", "Next.js", "Node.js", "Express.js"]
+        title: "Analytics & Data",
+        skills: ["SQL", "Excel", "Power BI", "Tableau", "AWS QuickSight", "Data Studio", "PostHog"]
     },
     {
-        title: "Databases",
-        skills: ["MongoDB", "MySQL", "Oracle SQL"]
+        title: "Technical Fluency",
+        skills: ["Python", "JavaScript", "TypeScript", "REST APIs", "Next.js", "AWS", "GCP"]
+    },
+    {
+        title: "AI & Automation",
+        skills: ["Prompt Engineering", "AI Agents", "LLM Applications", "n8n Workflow Automation"]
     },
     {
         title: "Tools",
-        skills: ["Git", "GitHub", "Jupyter Notebook", "Vercel", "Render", "Power BI", "Canva"]
-    },
-    {
-        title: "Cloud & DevOps",
-        skills: ["AWS", "GCP"]
-    },
-    {
-        title: "AI & ML",
-        skills: ["Deep Learning", "Reinforcement Learning", "NLP", "LLMs"]
+        skills: ["Jira", "Confluence", "Notion", "ClickUp", "Hotjar", "Miro", "Git", "GitHub", "Postman"]
     },
     {
         title: "Soft Skills",
-        skills: ["Leadership", "Adaptability", "Teamwork", "Problem-Solving", "Communication"]
+        skills: [
+            "Stakeholder Communication",
+            "Cross-functional Collaboration",
+            "Analytical Thinking",
+            "Prioritization",
+            "Leadership"
+        ]
     }
 ]
 

@@ -6,14 +6,11 @@ import { TypewriterEffect } from "@/components/ui/typewriter-effect"
 
 export function Hero() {
     const roles = [
-        { text: "Software" },
+        { text: "Product" },
         { text: "Engineer" },
         { text: "|" },
-        { text: "AI" },
-        { text: "Architect" },
-        { text: "|" },
         { text: "Product" },
-        { text: "Manager" },
+        { text: "Manager" }
     ];
 
     return (
