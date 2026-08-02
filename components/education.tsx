@@ -10,7 +10,7 @@ const education = [
         degree: "Bachelor of Technology in Computer Science and Engineering",
         school: "VNR Vignana Jyothi Institute of Engineering and Technology",
         period: "2023 - 2027",
-        details: "CGPA: 8.5 (Pursuing)",
+        details: "CGPA: 8.4 (Pursuing)",
         color: "bg-card"
     },
     {

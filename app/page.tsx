@@ -9,6 +9,7 @@ import { Skills } from "@/components/skills";
 import { Projects } from "@/components/projects";
 import { Certificates } from "@/components/certificates";
 import { Community } from "@/components/community";
+import { Publications } from "@/components/publications";
 import { Contact } from "@/components/contact";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       <Skills />
       <Projects />
       <Certificates />
+      <Publications />
       <Community />
       <Contact />
     </main>

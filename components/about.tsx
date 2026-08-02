@@ -15,11 +15,8 @@ export function About() {
                     <div className="md:col-span-2 space-y-6">
                         <SlideUp delay={0.2}>
                             <div className="prose dark:prose-invert max-w-none text-muted-foreground text-lg leading-relaxed">
-                                <p className="mb-4">
-                                    As a versatile and adaptable individual, I am deeply passionate about technology and thrive on tackling diverse challenges. Committed to continuous learning and growth, I was focused on full-stack development (MERN), AI/ML and now transitioning to Product Management.
-                                </p>
                                 <p>
-                                    I am eager to contribute to collaborative and innovative environments, leveraging my skills to foster diverse perspectives and drive growth and breakthroughs.
+                                    Computer Science undergraduate with 2 product internships, having owned merchant operations workflows, authored BRD/PRD documentation, and built scalable data-driven products, analytics dashboards, and internal platforms. Combines technical fluency in SQL, Python, and system design with product thinking, translating ambiguous business and user problems into scoped requirements, measurable KPIs, and shipped improvements. Proven ability to own processes end-to-end in fast-paced, cross-functional environments, driving measurable gains in engagement, retention, and operational efficiency, with the technical depth to collaborate fluently with engineering on feasibility and tradeoffs.
                                 </p>
                             </div>
                         </SlideUp>

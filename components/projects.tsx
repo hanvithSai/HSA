@@ -16,14 +16,14 @@ import { ExternalLink, Github, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { FadeIn } from "@/components/ui/motion-wrapper"
-import { getAllProjects } from "@/lib/project-data"
+import { getFeaturedProjects } from "@/lib/project-data"
 
 /**
  * Projects component that fetches and displays featured projects.
  * @returns {JSX.Element} The rendered featured projects section.
  */
 export function Projects() {
-    const projects = getAllProjects();
+    const projects = getFeaturedProjects();
 
     return (
         <section id="projects" className="py-20 md:py-32">
@@ -34,12 +34,12 @@ export function Projects() {
                     </FadeIn>
                     <FadeIn delay={0.2}>
                         <p className="text-muted-foreground max-w-[700px]">
-                            A selection of my recent work, demonstrating my technical capabilities and design sensibilities.
+                            Product-focused builds demonstrating requirement scoping, user problem framing, and shipped outcomes.
                         </p>
                     </FadeIn>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
                     {projects.map((project, index) => (
                         <motion.div
                             key={index}
@@ -68,7 +68,7 @@ export function Projects() {
                                     ))}
                                 </div>
 
-                                <div className="mt-auto flex items-center gap-4 pt-4 border-t border-border/50 relative z-20">
+                                <div className="mt-auto flex flex-wrap items-center gap-4 pt-4 border-t border-border/50 relative z-20">
                                     <Link
                                         href={project.github}
                                         target="_blank"
@@ -77,6 +77,16 @@ export function Projects() {
                                     >
                                         <Github className="h-4 w-4" /> Source Code
                                     </Link>
+                                    {project.link && project.link !== "#" && (
+                                        <Link
+                                            href={project.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center gap-2 text-sm font-medium hover:underline hover:text-primary transition-colors"
+                                        >
+                                            <ExternalLink className="h-4 w-4" /> Live Demo
+                                        </Link>
+                                    )}
                                     <Link
                                         href={`/projects/${project.slug}`}
                                         className="flex items-center gap-2 text-sm font-medium hover:underline hover:text-primary transition-colors ml-auto"

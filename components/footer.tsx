@@ -9,28 +9,19 @@ export function Footer() {
                         <span className="font-bold text-lg">Hanvith Sai Alla</span>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-center gap-6">
-                        <a
-                            href="/resume.pdf"
-                            download
-                            className="text-sm font-medium text-primary hover:underline"
-                        >
-                            Download Resume
+                    <div className="flex items-center gap-6">
+                        <a href="https://github.com/hanvithSai" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                            <Github className="h-5 w-5" />
+                            <span className="sr-only">GitHub</span>
                         </a>
-                        <div className="flex items-center gap-6">
-                            <a href="https://github.com/hanvithSai" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                                <Github className="h-5 w-5" />
-                                <span className="sr-only">GitHub</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/Hanvith-Sai-Alla" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                                <Linkedin className="h-5 w-5" />
-                                <span className="sr-only">LinkedIn</span>
-                            </a>
-                            <a href="https://twitter.com/HanvithSaiAlla" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                                <Twitter className="h-5 w-5" />
-                                <span className="sr-only">Twitter</span>
-                            </a>
-                        </div>
+                        <a href="https://www.linkedin.com/in/Hanvith-Sai-Alla" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                        </a>
+                        <a href="https://twitter.com/HanvithSaiAlla" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                            <Twitter className="h-5 w-5" />
+                            <span className="sr-only">Twitter</span>
+                        </a>
                     </div>
 
                     <p className="text-sm text-muted-foreground text-center md:text-right">

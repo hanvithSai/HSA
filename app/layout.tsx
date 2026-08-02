@@ -19,7 +19,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Hanvith Sai Alla Portfolio",
-  description: "Software Engineer | AI Architect | Product Manager",
+  description:
+    "Building innovative solutions with a focus on full-stack development, AI, and Machine Learning.",
 };
 
 export default function RootLayout({
